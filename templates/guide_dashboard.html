@@ -1,0 +1,58 @@
+{% extends "_base.html" %}
+{% block title %}Guide Dashboard{% endblock %}
+{% block content %}
+<div class="page-container dashboard">
+    <h1 class="page-title">My Guide Dashboard</h1>
+
+    <div class="dashboard-section">
+        <h2>Profile Status</h2>
+        <div class="status-card {% if guide_profile.is_verified %}verified{% else %}pending{% endif %}">
+            {% if guide_profile.is_verified %}
+                <i class="fas fa-check-circle"></i>
+                <p>Your profile is **Verified** and visible in the marketplace.</p>
+            {% else %}
+                <i class="fas fa-clock"></i>
+                <p>Your profile is **Pending Verification**. An admin will review it soon. You will not appear in search results until approved.</p>
+                <small>Placeholder for Blockchain Verification: [Not Verified]</small>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <h2>Booking Requests</h2>
+        {% if guide_profile.bookings_received %}
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Tourist Name</th>
+                        <th>Dates</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in guide_profile.bookings_received|sort(attribute='start_date', reverse=True) %}
+                    <tr>
+                        <td>{{ booking.tourist.username }}</td>
+                        <td>{{ booking.start_date.strftime('%b %d, %Y') }} - {{ booking.end_date.strftime('%b %d, %Y') }}</td>
+                        <td><span class="status-badge status-{{ booking.status }}">{{ booking.status|capitalize }}</span></td>
+                        <td>
+                            {% if booking.status == 'pending' %}
+                                <a href="{{ url_for('respond_booking', booking_id=booking.id, action='confirmed') }}" class="btn-action btn-confirm">Confirm</a>
+                                <a href="{{ url_for('respond_booking', booking_id=booking.id, action='rejected') }}" class="btn-action btn-reject">Reject</a>
+                            {% elif booking.status == 'confirmed' and booking.end_date < today_date %}
+                                <a href="{{ url_for('respond_booking', booking_id=booking.id, action='completed') }}" class="btn-action btn-complete">Mark as Completed</a>
+                            {% else %}
+                                No actions available
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>You have not received any booking requests yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

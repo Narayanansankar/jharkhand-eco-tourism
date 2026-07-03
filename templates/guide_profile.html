@@ -1,0 +1,68 @@
+{% extends "_base.html" %}
+{% block title %}{{ guide.user.username }}'s Profile{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="profile-container">
+        <div class="profile-header">
+            <img src="{{ guide.profile_picture_url }}" alt="{{ guide.user.username }}" class="profile-pic">
+            <div class="profile-header-info">
+                <h1>{{ guide.user.username }}</h1>
+                <p class="guide-location"><i class="fas fa-map-marker-alt"></i> {{ guide.location }}</p>
+                <div class="rating"><i class="fas fa-star"></i> {{ guide.avg_rating() }} ({{ guide.reviews|length }} reviews)</div>
+                <p><strong>Languages:</strong> {{ guide.languages }}</p>
+                <p><strong>Expertise:</strong> {{ guide.expertise }}</p>
+            </div>
+        </div>
+        <div class="profile-body">
+            <h2>About Me</h2>
+            <p>{{ guide.bio }}</p>
+            <hr>
+            
+            {% if current_user.is_authenticated and current_user.role == 'tourist' %}
+            <div class="booking-form-container">
+                <h3>Request a Booking</h3>
+                <form method="POST" action="{{ url_for('guide_profile', guide_id=guide.id) }}">
+                    <div class="form-group-inline">
+                        <div class="form-group"><label for="start_date">Start Date</label><input type="date" name="start_date" required></div>
+                        <div class="form-group"><label for="end_date">End Date</label><input type="date" name="end_date" required></div>
+                    </div>
+                    <button type="submit" class="btn">Send Request</button>
+                </form>
+            </div>
+            {% endif %}
+
+            <div class="reviews-section">
+                <h2>Reviews</h2>
+                {% for review in guide.reviews %}
+                    <div class="review-card">
+                        <p><strong>{{ review.author.username }}</strong> - <span class="rating"><i class="fas fa-star"></i> {{ review.rating }}/5</span></p>
+                        <p>{{ review.comment }}</p>
+                        <small>{{ review.timestamp.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                {% else %}
+                    <p>This guide has no reviews yet.</p>
+                {% endfor %}
+            </div>
+            
+            {% if bookings_to_review %}
+            <div class="review-form-container">
+                <h3>Leave a Review for Your Completed Trip</h3>
+                <form method="POST" action="{{ url_for('guide_profile', guide_id=guide.id) }}">
+                    <div class="form-group">
+                        <label>Select Your Trip</label>
+                        <select name="booking_id" required>
+                            {% for booking in bookings_to_review %}
+                            <option value="{{ booking.id }}">Trip from {{ booking.start_date.strftime('%Y-%m-%d') }} to {{ booking.end_date.strftime('%Y-%m-%d') }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Rating (1-5)</label><input type="number" name="rating" min="1" max="5" required></div>
+                    <div class="form-group"><label>Comment</label><textarea name="comment" required></textarea></div>
+                    <button type="submit" class="btn">Submit Review</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

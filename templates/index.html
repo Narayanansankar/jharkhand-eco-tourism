@@ -1,0 +1,133 @@
+{% extends "_base.html" %}
+
+{% block title %}Welcome to Jharkhand Eco Tourism{% endblock %}
+
+{% block content %}
+
+    <!-- =================================================================
+    HERO SECTION: The main landing view with a background image and tagline.
+    ================================================================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Jharkhand <br>Beauty Beyond Belief</h1>
+            <p>Explore pristine forests, majestic waterfalls, and rich tribal culture in one of India's most biodiverse states.</p>
+            <button class="explore-btn">Explore Now</button>
+        </div>
+    </section>
+
+    <!-- =================================================================
+    FEATURES SECTION: Highlights the key attractions of the state.
+    ================================================================== -->
+    <section class="features">
+        <h2 class="section-title">Why Choose Jharkhand?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-img">
+                    <img src="https://www.lifegate.com/app/uploads/amazzonia1.jpg" alt="Pristine Forests">
+                </div>
+                <div class="feature-content">
+                    <h3>Pristine Forests</h3>
+                    <p>Explore lush green forests that are home to a stunning variety of flora and fauna, offering a perfect escape into nature.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-img">
+                    <img src="https://specialplacesofindia.com/wp-content/uploads/2023/10/Jharkhand-Waterfalls-1140x660-1.jpg" alt="Majestic Waterfalls">
+                </div>
+                <div class="feature-content">
+                    <h3>Majestic Waterfalls</h3>
+                    <p>Witness the breathtaking beauty of countless waterfalls that dot the landscape, earning Jharkhand the nickname "The Land of Waterfalls".</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-img">
+                    <img src="C:\Users\sanka\Documents\jharkhand-eco-tourism\static\images\wildlife.png" alt="Rich Wildlife">
+                </div>
+                <div class="feature-content">
+                    <h3>Rich Wildlife</h3>
+                    <p>Experience diverse wildlife in their natural habitats, including majestic elephants, elusive tigers, and numerous species of birds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+    DESTINATIONS SECTION: A visual showcase of popular places.
+    ================================================================== -->
+    <section class="destinations">
+        <h2 class="section-title">Popular Destinations</h2>
+        <div class="destination-grid">
+            <div class="destination-card">
+                <img src="https://specialplacesofindia.com/wp-content/uploads/2023/10/Jharkhand-Waterfalls-1140x660-1.jpg" alt="Netarhat">
+                <div class="destination-overlay"><h3>Netarhat</h3><p>The Queen of Chotanagpur</p></div>
+            </div>
+            <div class="destination-card">
+                <img src="https://content.jdmagicbox.com/v2/comp/latehar/t6/9999p6565.6565.171206092546.j7t6/catalogue/betla-national-park-betla-betla-national-parks-57fyqvovv3.jpg9" alt="Betla National Park">
+                <div class="destination-overlay"><h3>Betla National Park</h3><p>Home to diverse wildlife</p></div>
+            </div>
+            <div class="destination-card">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/33/37/60/hudru-falls.jpg?w=1200&h=-1&s=1" alt="Hundru Falls">
+                <div class="destination-overlay"><h3>Hundru Falls</h3><p>One of the most spectacular waterfalls</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+    FOOTER SECTION: Contains contact info and social media links.
+    ================================================================== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Promoting sustainable and responsible tourism in the beautiful state of Jharkhand.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Ranchi, Jharkhand</p>
+                <p><i class="fas fa-phone"></i> +91-XXX-XXXXXXX</p>
+                <p><i class="fas fa-envelope"></i> info@jharkhandtourism.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Jharkhand Eco Tourism. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+    CHATBOT CONTAINER: The floating widget for the AI assistant.
+    ================================================================== -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" id="chatbotToggle" aria-label="Open Chat">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>Jharkhandi Dost</h3>
+                <div>
+                    <button class="chatbot-new-chat" id="newChatBtn" title="Start New Conversation">
+                        <i class="fas fa-plus-square"></i>
+                    </button>
+                    <button class="chatbot-close" id="chatbotClose" aria-label="Close Chat">&times;</button>
+                </div>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <!-- Chat messages will be dynamically inserted here by script.js -->
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="userInput" placeholder="Ask your Dost..." autocomplete="off">
+                <button id="sendMessage" aria-label="Send Message"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+{% endblock %}

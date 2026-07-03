@@ -1,0 +1,56 @@
+{% extends "_base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-container dashboard">
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <h3>{{ total_users }}</h3>
+            <p>Total Users</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ total_guides }}</h3>
+            <p>Total Guides</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ total_bookings }}</h3>
+            <p>Total Bookings</p>
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <h2>Pending Guide Verifications</h2>
+        {% if unverified_guides %}
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Location</th>
+                        <th>Bio</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for guide in unverified_guides %}
+                    <tr>
+                        <td>{{ guide.user.username }}</td>
+                        <td>{{ guide.user.email }}</td>
+                        <td>{{ guide.location }}</td>
+                        <td>{{ guide.bio|truncate(100) }}</td>
+                        <td>
+                            <a href="{{ url_for('verify_guide', guide_id=guide.id, action='approve') }}" class="btn-action btn-confirm">Approve</a>
+                            <a href="{{ url_for('verify_guide', guide_id=guide.id, action='reject') }}" class="btn-action btn-reject">Reject</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>There are no new guides awaiting verification.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "_base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="page-container dashboard">
+    <h1 class="page-title">My Bookings</h1>
+
+    <div class="dashboard-section">
+        {% if bookings %}
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Guide Name</th>
+                        <th>Dates</th>
+                        <th>Status</th>
+                        <th>Review</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings|sort(attribute='start_date', reverse=True) %}
+                    <tr>
+                        <td><a href="{{ url_for('guide_profile', guide_id=booking.guide.id) }}">{{ booking.guide.user.username }}</a></td>
+                        <td>{{ booking.start_date.strftime('%b %d, %Y') }} - {{ booking.end_date.strftime('%b %d, %Y') }}</td>
+                        <td><span class="status-badge status-{{ booking.status }}">{{ booking.status|capitalize }}</span></td>
+                        <td>
+                            {% if booking.status == 'completed' %}
+                                {% if booking.review %}
+                                    <span class="status-badge status-reviewed">Reviewed</span>
+                                {% else %}
+                                    <a href="{{ url_for('guide_profile', guide_id=booking.guide.id) }}#review-form" class="btn-action btn-review">Leave a Review</a>
+                                {% endif %}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>You have not made any bookings yet. <a href="{{ url_for('find_guide') }}">Find a guide</a> to start your adventure!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "_base.html" %}
+{% block title %}Find a Guide{% endblock %}
+{% block content %}
+<div class="page-container">
+    <section class="marketplace">
+        <h1 class="page-title">Verified Local Guides & Artisans</h1>
+        <div class="guide-grid">
+            {% for guide_profile in guides %}
+                <a href="{{ url_for('guide_profile', guide_id=guide_profile.id) }}" class="guide-card">
+                    <img src="{{ guide_profile.profile_picture_url }}" alt="{{ guide_profile.user.username }}">
+                    <div class="guide-info">
+                        <h3>{{ guide_profile.user.username }}</h3>
+                        <p class="guide-location"><i class="fas fa-map-marker-alt"></i> {{ guide_profile.location }}</p>
+                        <p class="guide-expertise">{{ guide_profile.expertise }}</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> {{ guide_profile.avg_rating() }} ({{ guide_profile.reviews|length }} reviews)
+                        </div>
+                    </div>
+                </a>
+            {% else %}
+                <p>No verified guides available at the moment. Please check back later.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

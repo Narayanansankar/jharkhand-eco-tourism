@@ -1,0 +1,30 @@
+# Claude Code
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.env
+*.egg-info/
+dist/
+build/
+
+# Database
+*.db
+*.sqlite3
+
+# Environment
+.env
+.env.*
+
+# VS Code
+.vscode/
+
+# Vector store (large binary files — rebuild with create_knowledge_base.py)
+vector_store/
+
+# OS
+.DS_Store
+Thumbs.db
